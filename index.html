@@ -1,61 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>学習記録</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8faf9">
+    <title>受験戦略</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="page">
-    <section class="summary-grid" aria-label="学習時間概要">
-      <div class="summary-item">
-        <span>直近30日</span>
-        <strong id="last30Total">—</strong>
-      </div>
-      <div class="summary-item">
-        <span>過去30日の1日平均</span>
-        <strong id="last30Average">—</strong>
-      </div>
-      <div class="summary-item">
-        <span>今週</span>
-        <strong id="thisWeekTotal">—</strong>
-      </div>
+<main>
+    <header><a href="#home">受験戦略</a></header>
+    <section id="home" class="page">
+        <nav aria-label="教科" class="subjects">
+            <a href="#math">数学 <span aria-hidden="true">→</span></a>
+            <a href="#physics">物理 <span aria-hidden="true">→</span></a>
+        </nav>
+        <section class="notes">
+            <h2>遅刻しない</h2>
+            <ul><li>毎日同じ時間に寝て、同じ時間に起きる</li><li>夜に翌日の予定を15分単位で決める</li></ul>
+            <h2>メンタル状態を整える</h2>
+            <ul><li>腕立て伏せ毎日50回</li><li>音楽を聴きながら散歩する</li><li>毎日誰かと話す</li></ul>
+        </section>
     </section>
-
-    <section class="section">
-      <div class="section-head">
-        <h2>週間学習時間</h2>
-        <div class="week-nav">
-          <button id="prevWeek" type="button" aria-label="前の週を見る">‹</button>
-          <span id="weekLabel">—</span>
-          <button id="nextWeek" type="button" aria-label="次の週を見る">›</button>
-        </div>
-      </div>
-
-      <div id="weekGrid" class="week-grid" aria-live="polite"></div>
+    <section id="math" class="page" hidden>
+        <a class="back" href="#home">← 戻る</a><h1>数学</h1>
+        <nav class="abilities" aria-label="数学の能力">
+            <a href="#math-understanding">時間無制限での解答力 <span>→</span></a>
+            <a href="#math-speed">スピード・確実性 <span>→</span></a>
+            <a href="#math-judgment">判断力 <span>→</span></a>
+        </nav>
     </section>
-  </main>
-
-  <!--
-    ================================
-    毎日の更新はここだけ
-    ================================
-
-    例：8時間10分なら、そのまま "8:10" と書くだけ
-
-    { date: "2026-08-27", time: "8:10" },
-
-    同じ日付を2回書かないでください。
-  -->
-  <script>
-    const STUDY_DATA = [
-      { date: "2026-08-27", time: "11:00" },
-      { date: "2026-08-28", time: "14:00" },
-      { date: "2026-08-29", time: "05:00" },
-      { date: "2026-08-30", time: "05:00" },
-    ];
-  </script>
-  <script src="script.js"></script>
+    <section id="physics" class="page" hidden>
+        <a class="back" href="#home">← 戻る</a><h1>物理</h1>
+        <nav class="abilities" aria-label="物理の能力">
+            <a href="#physics-understanding">時間無制限での解答力 <span>→</span></a>
+            <a href="#physics-speed">スピード・確実性 <span>→</span></a>
+            <a href="#physics-judgment">判断力 <span>→</span></a>
+        </nav>
+    </section>
+    <section id="math-understanding" class="page" hidden>
+        <a class="back" href="#math">← 数学</a><h1>時間無制限での解答力</h1>
+        <p>全単元をやり込み、時間をかけても自力で解ける状態にする。</p>
+        <h2>参考書ルート</h2>
+        <ol class="route"><li>Focus Gold</li><li>1対1対応の演習</li><li>新数学スタンダード演習</li><li>新数学演習</li></ol>
+        <p class="important">塾のテキストは必ず予習・復習する。</p>
+    </section>
+    <section id="math-speed" class="page" hidden>
+        <a class="back" href="#math">← 数学</a><h1>スピード・確実性</h1>
+        <ul><li>数学の計算革命を毎日1回解く</li><li>目安時間がある問題は必ず計時する</li><li>過去問で傾向・時間配分に慣れる</li></ul>
+    </section>
+    <section id="math-judgment" class="page" hidden>
+        <a class="back" href="#math">← 数学</a><h1>判断力</h1>
+        <ul><li>毎日1年分、時間を測って過去問を解く</li><li>模試で実戦に慣れる</li></ul>
+    </section>
+    <section id="physics-understanding" class="page" hidden>
+        <a class="back" href="#physics">← 物理</a><h1>時間無制限での解答力</h1>
+        <h2>基本を理解する</h2>
+        <ul><li>駿台のテキスト</li><li>名問の森</li><li>理論物理への道標</li></ul>
+        <p class="down" aria-hidden="true">↓</p>
+        <h2>基本を理解した後</h2><p class="important">難問題の系統とその解き方</p>
+    </section>
+    <section id="physics-speed" class="page" hidden>
+        <a class="back" href="#physics">← 物理</a><h1>スピード・確実性</h1>
+        <ul><li>名問の森を周回する</li><li>過去問を解く</li></ul>
+    </section>
+    <section id="physics-judgment" class="page" hidden>
+        <a class="back" href="#physics">← 物理</a><h1>判断力</h1>
+        <ul><li>毎日1年分、時間を測って過去問を解く</li><li>模試で実戦に慣れる</li></ul>
+    </section>
+</main>
 </body>
 </html>
